@@ -37,7 +37,7 @@ Any of these is a failure even if everything else works.
 - A proof over data the prover could have fabricated. The signed commitment is mandatory.
 - Raw batch data leaving the browser. No network call may carry batch contents, and there is no analytics.
 - Code in the repo written by anything other than Kiro. Otherwise `.kiro/` is decorative and the write-up is dishonest.
-- Third-party trademarks in the app, docs or video. Never write "IBM" or "3270". Say "block-mode terminal".
+- Third-party trademarks in the app, docs or video. Write no third-party trademark names. Say "block-mode terminal".
 - A generic xterm-style "CRT terminal" look that blends into every other retro entry.
 
 ## Trust model
@@ -68,7 +68,7 @@ The UI is 80x24 block-mode: a fixed grid, fields, PF keys and a status line. Inp
 Both cases appear in the video.
 
 1. **Edit one amount by 1 cent.** The sums no longer balance, and proof generation fails with a clear message.
-2. **Move 1 cent between two postings** (still balanced). The proof generates, but the root no longer matches the signed digest. The verifier rejects at the signature/root step.
+2. **Move 1 cent between two postings on the same side** (both D or both C, so the batch still balances). The proof generates, but the root no longer matches the signed digest. The verifier rejects at the `DIGEST_MATCH` step. Moving 1 cent from a D posting to a C posting leaves the batch unbalanced, which is case 1.
 
 Never cut this demo or the verifier to save scope or credits.
 

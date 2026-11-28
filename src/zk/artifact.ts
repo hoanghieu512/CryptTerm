@@ -2,7 +2,7 @@
 //
 // The Artifact is a public build output (no private data). Vite emits it as a real
 // file next to the page (`?url&no-inline`), and the worker fetches it from the origin
-// that serves the Spike_Page (Requirements 8.11, 10.2). This module imports no
+// that serves the app page (Requirements 8.11, 10.2). This module imports no
 // runtime code besides that URL, so it works in the worker and in Node tests.
 import artifactUrl from './artifacts/ledger_audit.json?url&no-inline';
 import vkUrl from './artifacts/ledger_audit.vk?url&no-inline';

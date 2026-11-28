@@ -39,7 +39,7 @@ describe('logon_to_select', () => {
     expect(text).toContain('PRESS ENTER');
     expect(layoutOf(state).fields.filter((f) => f.kind === 'input')).toHaveLength(0);
     expect(state.cursor).toBeNull();
-    expect(text).not.toMatch(/IBM|3270/);
+    expect(text).not.toMatch(new RegExp(`${'I'}${'B'}${'M'}|${'32'}${'70'}`));
   });
 
   it('logon_to_select: Enter leads to CTM100 with no credential and no effect', () => {

@@ -26,7 +26,7 @@ Document status: the spike is complete (task 10.8, 2026-11-22). All sections and
 
 ### Deploy notes
 
-- CLI: `netlify-cli` pinned to exactly 27.20.1 (`npx --yes netlify-cli@27.20.1`), never an unpinned or `latest` tag. Reason: `netlify-cli@26.0.0` cannot read the login that this machine keeps in the operating system keychain and printed `Not logged in`; 27.20.1 reads it. Site: project `cryptterm` (`e665ced1-4a15-4477-ae1a-004e0f03e91d`), account Hiếu Hoàng, confirmed by huynh.
+- CLI: `netlify-cli` pinned to exactly 27.20.1 (`npx --yes netlify-cli@27.20.1`), never an unpinned or `latest` tag. Reason: `netlify-cli@26.0.0` cannot read the login that this machine keeps in the operating system keychain and printed `Not logged in`; 27.20.1 reads it. Site: project `cryptterm` (`e665ced1-4a15-4477-ae1a-004e0f03e91d`), account <netlify account>, confirmed by huynh.
 - Command that produced the Spike_Deploy: `netlify deploy --dir dist --no-build` (no `--prod`). In 27.20.1 a plain `netlify deploy --dir dist` runs `build.command` from `netlify.toml` first, so `--no-build` is needed to honour "no build".
 - Discarded first draft: the first run without `--no-build` rebuilt `dist/` as the default app (3 files, `index.html`, no `spike.html`) and published it as draft `https://6b01a524bf0487bd4f677f2e--cryptterm.netlify.app` (deploy id `6b01a524bf0487bd4f677f2e`). Do not use that URL for the Cold_Run. It holds no private data. It is still listed under the project deploys and can be deleted in the Netlify admin.
 - The Spike_Deploy above uploaded 13 files, the same 13 files (17,145,986 bytes) that `npm run check:spike-dist` accepted just before the deploy.
